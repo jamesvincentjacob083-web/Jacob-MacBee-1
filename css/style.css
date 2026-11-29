@@ -226,23 +226,22 @@ button {
 }
 
 .hero {
-  background: var(--light-yellow);
+  background: rgb(159, 182, 224);
   padding: 50px 0 80px;
   position: relative;
 }
 
 .hero .container {
   display: grid;
-  background-image: url(../images/background-image.png);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  padding: 80px;
+  padding: 50px;
   width: 100%;
-  height: 500px;
+  height:400px;
   position: relative;
   grid-template-columns: 1fr 1fr;
-  gap: 100px;
+  gap: 50px;
   align-items: center;
 }
 
@@ -254,7 +253,7 @@ button {
 }
 
 .hero-title span {
-  color: var(--orange);
+  color: rgb(141, 19, 19);
 }
 
 .hero-desc {
@@ -271,6 +270,8 @@ button {
 
 .hero-image-card img {
   border-radius: 15px;
+  width: 2000px;
+  height: 350px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
