@@ -325,7 +325,7 @@ button {
 }
 
 .section-header h2 span {
-  color: var(--yellow);
+  color: orangered;
 }
 
 .section-header p {
@@ -401,10 +401,14 @@ button {
 }
 
 .order-btn {
-  font-size: 0.85rem;
+  padding: 50px ;
+  font-size: 0.95rem;
   color: var(--orange);
 }
 
+.order-btn.hover {
+  color: #b82727;
+}
 .promo-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
