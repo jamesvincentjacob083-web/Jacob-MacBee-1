@@ -409,6 +409,7 @@ button {
 .order-btn.hover {
   color: #b82727;
 }
+
 .promo-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
