@@ -17,6 +17,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding: 100px;
 }
 
 body {
@@ -230,8 +231,13 @@ button {
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  padding: 50px 0 80px;
+  padding: 40px 20px;
   position: relative;
+  min-height: 80vh;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+
 }
 
 .hero .container {
@@ -397,13 +403,19 @@ button {
 }
 
 .order-btn {
-  padding: 50px ;
-  font-size: 0.95rem;
-  color: var(--orange);
+  background: #f5a623;
+  color: white;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
 .order-btn.hover {
-  color: #b82727;
+  background: #e69512;
+  transform: scale(1.05);
 }
 
 .promo-wrapper {
