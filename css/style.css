@@ -226,7 +226,10 @@ button {
 }
 
 .hero {
-  background: rgb(159, 182, 224);
+  background-image: url(../images/background.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   padding: 50px 0 80px;
   position: relative;
 }
@@ -266,13 +269,6 @@ button {
   display: flex;
   gap: 15px;
   flex-wrap: wrap;
-}
-
-.hero-image-card img {
-  border-radius: 15px;
-  width: 2000px;
-  height: 350px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
 .features {
