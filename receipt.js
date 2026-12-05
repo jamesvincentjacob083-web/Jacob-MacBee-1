@@ -7,7 +7,7 @@ if (orderHistory.length === 0) {
             <i class="fa-solid fa-file-circle-xmark" style="font-size: 3rem; color: #ccc;"></i>
             <h3 style="color: #777; margin-top: 15px;">No orders yet!</h3>
             <p style="color: #999;">Place your first order to see it here.</p>
-            <a href="index.html#order" class="btn primary-btn" style="margin-top: 15px;">Place an Order</a>
+            <a href="index.html #order" class="btn primary-btn" style="margin-top: 15px;">Place an Order</a>
         </div>
     `;
 } else {

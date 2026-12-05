@@ -1,4 +1,3 @@
-// === MOBILE MENU ===
 const menuBtn = document.getElementById('menuBtn');
 const closeMenu = document.getElementById('closeMenu');
 const mobileMenu = document.getElementById('mobileMenu');
@@ -22,7 +21,6 @@ document.querySelectorAll('.mobile-link').forEach(link => {
     link.addEventListener('click', closeMenuFunc);
 });
 
-// === MENU FILTER ===
 const filterBtns = document.querySelectorAll('.filter-btn');
 const menuCards = document.querySelectorAll('.menu-card');
 
@@ -42,7 +40,6 @@ filterBtns.forEach(btn => {
     });
 });
 
-// === ORDER FORM & QUANTITY ===
 const orderForm = document.getElementById('orderForm');
 const totalDisplay = document.getElementById('totalDisplay');
 
@@ -60,7 +57,6 @@ document.querySelectorAll('.qty-input').forEach(input => {
     });
 });
 
-// Plus buttons
 document.querySelectorAll('.qty-btn.plus').forEach(btn => {
     btn.addEventListener('click', function() {
         const id = this.dataset.id;
@@ -70,7 +66,6 @@ document.querySelectorAll('.qty-btn.plus').forEach(btn => {
     });
 });
 
-// Minus buttons
 document.querySelectorAll('.qty-btn.minus').forEach(btn => {
     btn.addEventListener('click', function() {
         const id = this.dataset.id;
@@ -82,7 +77,6 @@ document.querySelectorAll('.qty-btn.minus').forEach(btn => {
     });
 });
 
-// Calculate total
 function updateTotal() {
     let grandTotal = 0;
     
@@ -101,7 +95,6 @@ function updateTotal() {
     totalDisplay.textContent = '₱' + grandTotal.toFixed(2);
 }
 
-// Submit order
 orderForm.addEventListener('submit', function(e) {
     e.preventDefault();
     
