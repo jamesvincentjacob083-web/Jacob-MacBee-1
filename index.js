@@ -43,7 +43,6 @@ filterBtns.forEach(btn => {
 const orderForm = document.getElementById('orderForm');
 const totalDisplay = document.getElementById('totalDisplay');
 
-// Update checkbox when quantity changes
 document.querySelectorAll('.qty-input').forEach(input => {
     input.addEventListener('input', function() {
         const id = this.id.replace('qty-', '');
@@ -128,7 +127,7 @@ orderForm.addEventListener('submit', function(e) {
     });
     
     if (orderItems.length === 0) {
-        document.getElementById('formMessage').textContent = '⚠️ Please add at least one item!';
+        document.getElementById('formMessage').textContent = ' Please add at least one item!';
         return;
     }
     

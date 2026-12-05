@@ -216,12 +216,12 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="Address">Address</label>
-                                <input type="text" id="Address" placeholder="Complete Address" required>
+                                <label for="address">Address</label>
+                                <input type="text" id="address" placeholder="Complete Address" required>
                             </div>
                             
                             <div class="form-group">
-                                <label for="type">Order Type</label>
+                                <label for="type">Select Order Type</label>
                                 <select id="type">
                                     <option>Pick Up</option>
                                     <option>Delivery</option>
@@ -233,7 +233,7 @@
                                 <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         <input type="checkbox" id="item1" value="Classic Burger" data-price="95">
-                                        <label for="item1">Classic Burger — ₱95.00</label>
+                                        <label for="item1">Classic Burger  ₱95.00</label>
                                     </div>
 
                                     <div style="display: flex; align-items: center; gap: 5px;">
@@ -244,9 +244,9 @@
                                 </div>
 
                                 <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
-                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 5px;">
                                         <input type="checkbox" id="item2" value="Crispy Chicken Meal" data-price="79">
-                                        <label for="item2">Crispy Chicken Meal — ₱79.00</label>
+                                        <label for="item2">Crispy Chicken Meal  ₱79.00</label>
                                     </div>
                 
                                     <div style="display: flex; align-items: center; gap: 5px;">
@@ -259,7 +259,7 @@
                                 <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         <input type="checkbox" id="item3" value="Value Combo" data-price="178">
-                                        <label for="item3">Value Combo — ₱178.00</label>
+                                        <label for="item3">Value Combo  ₱178.00</label>
                                     </div>
 
                                     <div style="display: flex; align-items: center; gap: 5px;">
@@ -272,7 +272,7 @@
                                 <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         <input type="checkbox" id="item4" value="Golden Fries" data-price="65">
-                                        <label for="item4">Golden Fries — ₱65.00</label>
+                                        <label for="item4">Golden Fries  ₱65.00</label>
                                     </div>
                                 
                                     <div style="display: flex; align-items: center; gap: 5px;">
@@ -288,9 +288,9 @@
                             </div>
                             
                             <div>
-                                <button type="submit" class="btn primary-btn">Send Order Request</button>
+                                <button type="submit" class="btn primary-btn"><i class="fa-solid fa-paper-plane"></i> Send Order Request</button>
                                 <p style="margin-top: 15px; font-size: 0.85rem; color: #777; text-align: center;"> Contact us directly to order!</p>
-                                <p id="formMessage" style="margin-top: 10px; text-align: center; font-weight: 500;"></p>
+                                <div id="formMessage" style="margin-top: 10px; text-align: center; font-weight: 500;"></div>
                             </div>
                         </form>
                     </div>
@@ -352,8 +352,6 @@
                 <div class="copyright">© 2026 MacBee Fast Food. All rights reserved.</div>
             </div>
         </footer>
-
-        <script src="index.js"></script>
-
     </body>
+    <script src="index.js"></script>
 </html>

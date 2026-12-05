@@ -67,6 +67,19 @@ button {
   transform: translateY(-2px);
 }
 
+.btn-primary {
+  width: auto;
+  max-width: 320px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  margin: 15px auto;
+}
+
 .primary-btn {
   display: flex;
   justify-content: center;
