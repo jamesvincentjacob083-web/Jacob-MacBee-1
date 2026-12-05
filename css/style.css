@@ -117,6 +117,16 @@ button {
   padding: 15px 0;
 }
 
+.receipt-container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
 .brand {
   display: flex;
   align-items: center;
