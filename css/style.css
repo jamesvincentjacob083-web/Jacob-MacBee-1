@@ -94,6 +94,29 @@ button {
   color: var(--white);
 }
 
+.quantity-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color:  #ffb700;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quantity-btn:hover {
+  background-color: #e6a500;
+}
+
+.quantity-input {
+  width: 50px;
+  text-align: center;
+  border: 2px solid #ffb700;
+  border-radius: 8px;
+  padding: 5px;
+}
+
 .announcement-bar {
   background: var(--dark);
   color: var(--white);
