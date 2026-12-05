@@ -1,101 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Receipt History - MacBee</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Receipt History - MacBee</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div class="announcement-bar">
-        <p>Order History — MacBee Fast Food</p>
-    </div>
-
-    <header class="header">
-        <div class="container">
-            <a href="index.html" class="brand">
-                <span style="width: 75px;"><img src="images/logo.png" alt="MacBee Logo"></span>
-                <span style="font-size: 2.0rem; font-weight:500; color:#a2be31;"><strong>MacBee</strong></span>
-            </a>
-            <nav class="navbar">
-                <a href="index.html#home" class="nav-link"><strong><em>Home</em></strong></a>
-                <a href="index.html#menu" class="nav-link"><strong><em>Menu</em></strong></a>
-                <a href="index.html#about" class="nav-link"><strong><em>About Us</em></strong></a>
-                <a href="receipt.html" class="nav-link"><strong><em>🧾 Receipt History</em></strong></a>
-            </nav>
+    <body>
+        <div class="announcement-bar">
+            <p>Order History — MacBee Fast Food</p>
         </div>
-    </header>
 
-    <main>
-        <section class="section-padding" style="background: #f5f5f5; min-height: 70vh;">
+        <header class="header">
             <div class="container">
-                <div style="text-align: center; margin-bottom: 40px;">
-                    <h2>Order Receipt History</h2>
-                    <p>All your submitted orders will appear here</p>
-                </div>
+                <a href="index.html" class="brand">
+                    <span style="width: 75px;"><img src="images/logo.png" alt="MacBee Logo"></span>
+                    <span style="font-size: 2.0rem; font-weight:500; color:#a2be31;"><strong>MacBee</strong></span>
+                </a>
                 
-                <div id="receiptContainer"></div>
-                
-                <div style="text-align: center; margin-top: 30px;">
-                    <button onclick="clearHistory()" class="btn secondary-btn" style="background: #dc3545; color: white;">
-                        <i class="fa-solid fa-trash"></i> Clear History
-                    </button>
-                    <a href="index.html#order" class="btn primary-btn" style="margin-left: 10px;">
-                        <i class="fa-solid fa-plus"></i> New Order
-                    </a>
-                </div>
+                <nav class="navbar">
+                    <a href="index.html#home" class="nav-link"><strong><em>Home</em></strong></a>
+                    <a href="index.html#menu" class="nav-link"><strong><em>Menu</em></strong></a>
+                    <a href="index.html#about" class="nav-link"><strong><em>About Us</em></strong></a>
+                    <a href="receipt.html" class="nav-link"><strong><em>🧾 Receipt History</em></strong></a>
+                </nav>
             </div>
-        </section>
-    </main>
+        </header>
 
-    <footer class="footer">
-        <div class="container">
-            <p>© 2026 MacBee Fast Food. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        const receiptContainer = document.getElementById('receiptContainer');
-        const orderHistory = JSON.parse(localStorage.getItem('receiptHistory')) || [];
-
-        if (orderHistory.length === 0) {
-            receiptContainer.innerHTML = `
-                <div style="text-align: center; padding: 40px; background: white; border-radius: 8px;">
-                    <i class="fa-solid fa-file-circle-xmark" style="font-size: 3rem; color: #ccc;"></i>
-                    <h3 style="color: #777; margin-top: 15px;">No orders yet!</h3>
-                    <p style="color: #999;">Place your first order to see it here.</p>
-                    <a href="index.html#order" class="btn primary-btn" style="margin-top: 15px;">Place an Order</a>
-                </div>
-            `;
-        } else {
-            orderHistory.forEach(function(order, index) {
-                receiptContainer.innerHTML += `
-                <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">
-                        <h3 style="color: #a2be31;">Order #${index + 1}</h3>
-                        <small style="color: #777;">${order.date}</small>
+        <main>
+            <section class="section-padding" style="background: #f5f5f5; min-height: 70vh;">
+                <div class="container">
+                    <div style="text-align: center; margin-bottom: 40px;">
+                        <h2>Order Receipt History</h2>
+                        <p>All your submitted orders will appear here</p>
                     </div>
-                    <p><strong>Name:</strong> ${order.name}</p>
-                    <p><strong>Contact:</strong> ${order.phone}</p>
-                    <p><strong>Order Type:</strong> ${order.orderType}</p>
-                    <p><strong>Item:</strong> ${order.item}</p>
-                    ${order.notes ? `<p><strong>Notes/Address:</strong> ${order.notes}</p>` : ''}
+                
+                    <div id="receiptContainer"></div>
+                
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="clearHistory()" class="btn secondary-btn" style="background: #dc3545; color: white;">
+                            <i class="fa-solid fa-trash"></i> Clear History
+                        </button>
+                        
+                        <a href="index.html#order" class="btn primary-btn" style="margin-left: 10px;">
+                            <i class="fa-solid fa-plus"></i> New Order
+                        </a>
+                    </div>
                 </div>
-                `;
-            });
-        }
+            </section>
+        </main>
 
-        function clearHistory() {
-            if (confirm('Clear all history? This cannot be undone!')) {
-                localStorage.removeItem('receiptHistory');
-                location.reload();
+        <footer class="footer">
+            <div class="container">
+                <p>© 2026 MacBee Fast Food. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            const receiptContainer = document.getElementById('receiptContainer');
+            const orderHistory = JSON.parse(localStorage.getItem('receiptHistory')) || [];
+            
+            if (orderHistory.length === 0) {
+                receiptContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 8px;">
+                        <i class="fa-solid fa-file-circle-xmark" style="font-size: 3rem; color: #ccc;"></i>
+                        <h3 style="color: #777; margin-top: 15px;">No orders yet!</h3>
+                        <p style="color: #999;">Place your first order to see it here.</p>
+                        <a href="index.html#order" class="btn primary-btn" style="margin-top: 15px;">Place an Order</a>
+                    </div>
+                `;
+            } else {
+                orderHistory.forEach(function(order, index) {
+                    let itemsHTML = '';
+                    
+                    // Make sure items array exists
+                    if (order.items && Array.isArray(order.items)) {
+                        order.items.forEach(function(item) {
+                            itemsHTML += `
+                            <tr>
+                                <td style="padding: 4px 0;">${item.name}</td>
+                                <td style="padding: 4px 0; text-align: center;">× ${item.quantity}</td>
+                                <td style="padding: 4px 0; text-align: right;">₱${item.subtotal.toFixed(2)}</td>
+                            </tr>
+                            `;
+                        });
+                    }
+                    
+                    receiptContainer.innerHTML += `
+                    <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">
+                            <h3 style="color: #a2be31;">Order #${index + 1}</h3>
+                            <small style="color: #777;">${order.date}</small>
+                        </div>
+                        <p><strong>Name:</strong> ${order.name}</p>
+                        <p><strong>Contact:</strong> ${order.phone}</p>
+                        <p><strong>Order Type:</strong> ${order.orderType}</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #ddd;">
+                                    <th style="text-align: left; padding-bottom: 8px;">Item</th>
+                                    <th style="text-align: center; padding-bottom: 8px;">Qty</th>
+                                    <th style="text-align: right; padding-bottom: 8px;">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${itemsHTML}
+                            </tbody>
+                            <tfoot>
+                                <tr style="border-top: 2px solid #ddd;">
+                                    <td colspan="2" style="padding-top: 10px;"><strong>GRAND TOTAL:</strong></td>
+                                    <td style="padding-top: 10px; text-align: right; font-size: 1.1rem; color: #a2be31; font-weight: bold;">₱${order.total.toFixed(2)}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    `;
+                });
             }
-        }
-    </script>
-</body>
+            
+            function clearHistory() {
+                if (confirm('Clear all history? This cannot be undone!')) {
+                    localStorage.removeItem('receiptHistory');
+                    location.reload();
+                }
+            }
+        </script>
+    </body>
 </html>

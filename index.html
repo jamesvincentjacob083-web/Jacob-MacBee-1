@@ -6,7 +6,7 @@
         <title>MacBee</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorign>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <link rel="stylesheet" href="css/style.css">
@@ -214,29 +214,78 @@
                                 <label for="phone">Contact Number</label>
                                 <input type="tel" id="phone" placeholder="09XX-XXX-XXXX" required>
                             </div>
+
+                            <div class="form-group">
+                                <label for="Address">Address</label>
+                                <input type="text" placeholder="Address" required>
+                            </div>
                             
                             <div class="form-group">
                                 <label for="type">Order Type</label>
                                 <select id="type">
-                                    <option>Pickup</option>
+                                    <option>Dine in</option>
+                                    <option>Take Out</option>
                                     <option>Delivery</option>
                                 </select>
                             </div>
                             
                             <div class="form-group">
-                                <label for="item">What would you like?</label>
-                                <select id="item">
-                                    <option>Classic Burger</option>
-                                    <option>Crispy Chicken Meal</option>
-                                    <option>Value Combo</option>
-                                    <option>Golden Fries</option>
-                                    <option>Just ask about the menu</option>
-                                </select>
+                                <label><strong>Select Products & Quantity:</strong></label>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="item1" value="Classic Burger" data-price="95">
+                                        <label for="item1">Classic Burger — ₱95.00</label>
+                                    </div>
+
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <button type="button" class="qty-btn minus" data-id="item1">−</button>
+                                        <input type="number" id="qty-item1" class="qty-input" min="0" value="0" style="width: 50px; text-align: center;">
+                                        <button type="button" class="qty-btn plus" data-id="item1">+</button>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="item2" value="Crispy Chicken Meal" data-price="79">
+                                        <label for="item2">Crispy Chicken Meal — ₱79.00</label>
+                                    </div>
+                
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <button type="button" class="qty-btn minus" data-id="item2">−</button>
+                                        <input type="number" id="qty-item2" class="qty-input" min="0" value="0" style="width: 50px; text-align: center;">
+                                        <button type="button" class="qty-btn plus" data-id="item2">+</button>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="item3" value="Value Combo" data-price="178">
+                                        <label for="item3">Value Combo — ₱178.00</label>
+                                    </div>
+
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <button type="button" class="qty-btn minus" data-id="item3">−</button>
+                                        <input type="number" id="qty-item3" class="qty-input" min="0" value="0" style="width: 50px; text-align: center;">
+                                        <button type="button" class="qty-btn plus" data-id="item3">+</button>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="item4" value="Golden Fries" data-price="65">
+                                        <label for="item4">Golden Fries — ₱65.00</label>
+                                    </div>
+                                
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <button type="button" class="qty-btn minus" data-id="item4">−</button>
+                                        <input type="number" id="qty-item4" class="qty-input" min="0" value="0" style="width: 50px; text-align: center;">
+                                        <button type="button" class="qty-btn plus" data-id="item4">+</button>
+                                    </div>
+                                </div>
                             </div>
-                            
-                            <div class="form-group">
-                                <label for="quantity">Quantity</label>
-                                <input type="number" id="quantity" min="1" value="1" required>
+
+                            <div style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Total: <span id="totalDisplay" style="font-size: 1.2rem; color: #a2be31;">₱0.00</span></strong>
                             </div>
                             
                             <div>
@@ -304,81 +353,5 @@
                 <div class="copyright">© 2026 MacBee Fast Food. All rights reserved.</div>
             </div>
         </footer>
-        
-        <script>
-        const menuBtn = document.getElementById('menuBtn');
-        const closeMenu = document.getElementById('closeMenu');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const overlay = document.getElementById('overlay');
-
-        function openMenu() {
-            mobileMenu.classList.add('open');
-            overlay.classList.add('open');
-        }
-
-        function closeMenuFunc() {
-            mobileMenu.classList.remove('open');
-            overlay.classList.remove('open');
-        }
-        
-        menuBtn.addEventListener('click', openMenu);
-        closeMenu.addEventListener('click', closeMenuFunc);
-        overlay.addEventListener('click', closeMenuFunc);
-        
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', closeMenuFunc);
-        });
-        
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const menuCards = document.querySelectorAll('.menu-card');
-        
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                const filter = btn.dataset.filter;
-                menuCards.forEach(card => {
-                    if (filter === 'all' || card.dataset.category === filter) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-
-        const orderForm = document.getElementById('orderForm');
-        orderForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const orderType = document.getElementById('type').value;
-            const item = document.getElementById('item').value;
-            const notes = document.getElementById('notes').value;
-            
-            const newOrder = {
-                name: name,
-                phone: phone,
-                orderType: orderType,
-                item: item,
-                notes: notes,
-                date: new Date().toLocaleString()
-            };
-            
-            let orderHistory = JSON.parse(localStorage.getItem('receiptHistory')) || [];
-            orderHistory.push(newOrder);
-            
-            localStorage.setItem('receiptHistory', JSON.stringify(orderHistory));
-            document.getElementById('formMessage').textContent = `Thanks, ${name}! Opening receipt...`;
-            
-            setTimeout(function() {
-                orderForm.reset();
-                window.location.href = "receipt.html"; 
-            }, 1000);
-        });
-        
-        </script>
     </body>
 </html>
