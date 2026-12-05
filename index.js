@@ -45,13 +45,6 @@ const totalDisplay = document.getElementById('totalDisplay');
 
 document.querySelectorAll('.qty-input').forEach(input => {
     input.addEventListener('input', function() {
-        const id = this.id.replace('qty-', '');
-        const checkbox = document.getElementById(id);
-        if (parseInt(this.value) > 0) {
-            checkbox.checked = true;
-        } else {
-            checkbox.checked = false;
-        }
         updateTotal();
     });
 });
@@ -87,11 +80,14 @@ function updateTotal() {
     ];
     
     items.forEach(item => {
-        const qty = parseInt(document.getElementById('qty-' + item.id).value) || 0;
+        const qtyEl = document.getElementById('qty-' + item.id);
+        const qty = qtyEl ? (parseInt(qtyEl.value) || 0) : 0;
         grandTotal += item.price * qty;
     });
     
-    totalDisplay.textContent = '₱' + grandTotal.toFixed(2);
+    if (totalDisplay) {
+        totalDisplay.textContent = '₱' + grandTotal.toFixed(2);
+    }
 }
 
 orderForm.addEventListener('submit', function(e) {
@@ -113,7 +109,8 @@ orderForm.addEventListener('submit', function(e) {
     ];
     
     items.forEach(item => {
-        const qty = parseInt(document.getElementById('qty-' + item.id).value) || 0;
+        const qtyEl = document.getElementById('qty-' + item.id);
+        const qty = qtyEl ? (parseInt(qtyEl.value) || 0) : 0;
         if (qty > 0) {
             const subtotal = item.price * qty;
             orderItems.push({
@@ -126,8 +123,10 @@ orderForm.addEventListener('submit', function(e) {
         }
     });
     
+    const messageEl = document.getElementById('formMessage');
+    
     if (orderItems.length === 0) {
-        document.getElementById('formMessage').textContent = ' Please add at least one item!';
+        if (messageEl) messageEl.textContent = '⚠️ Please add at least one item!';
         return;
     }
     
@@ -145,7 +144,9 @@ orderForm.addEventListener('submit', function(e) {
     orderHistory.push(newOrder);
     localStorage.setItem('receiptHistory', JSON.stringify(orderHistory));
     
-    document.getElementById('formMessage').textContent = `Thanks, ${name}! Total: ₱${grandTotal.toFixed(2)}. Redirecting...`;
+    if (messageEl) {
+        messageEl.textContent = `✅ Thanks, ${name}! Total: ₱${grandTotal.toFixed(2)}. Redirecting...`;
+    }
     
     setTimeout(function() {
         orderForm.reset();
