@@ -39,7 +39,7 @@
                 </button>
             </div>
         </header>
-        <div class="overlay" id="overlay">None</div>
+        <div class="overlay" id="overlay"></div>
         <div class="mobile-menu" id="mobileMenu">
             <div class="mobile-menu-header">
                 <span style="width: 70px; font-size: .95rem;"><img src="images/logo.png"><strong>MacBee</strong></span>
@@ -217,14 +217,13 @@
 
                             <div class="form-group">
                                 <label for="Address">Address</label>
-                                <input type="text" placeholder="Address" required>
+                                <input type="text" id="Address" placeholder="Complete Address" required>
                             </div>
                             
                             <div class="form-group">
                                 <label for="type">Order Type</label>
                                 <select id="type">
-                                    <option>Dine in</option>
-                                    <option>Take Out</option>
+                                    <option>Pick Up</option>
                                     <option>Delivery</option>
                                 </select>
                             </div>
@@ -355,6 +354,6 @@
         </footer>
 
         <script src="index.js"></script>
-        
+
     </body>
 </html>
